@@ -1,6 +1,6 @@
 import pandas as pd
 import pytest
-from src.pipeline import prepare_model_table, validate_model_table
+from pipeline import prepare_model_table, validate_model_table
 
 def fixture():
     return pd.DataFrame({
