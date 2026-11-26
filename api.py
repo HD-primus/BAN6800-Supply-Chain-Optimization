@@ -6,7 +6,7 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parent
 BUNDLE=joblib.load(ROOT/'models'/'model_bundle.joblib')
 app=FastAPI(title='BAN6800 Late Delivery Risk API',version='1.0.0')
 

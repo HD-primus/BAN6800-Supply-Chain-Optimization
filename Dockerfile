@@ -1,10 +1,21 @@
-FROM python:3.11-slim
+
+FROM python:3.12-slim
+
 WORKDIR /app
+
+# Install Python dependencies
 COPY requirements.txt .
-RUN pip install --no-cache-dir pandas==2.2.3 pytest==8.3.4
-COPY src ./src
-COPY tests ./tests
-COPY reports ./reports
-RUN mkdir -p data/processed
-ENV PYTHONPATH=/app
-CMD ["python", "-m", "src.pipeline", "--input", "/app/data/DataCoSupplyChainDataset.csv", "--output", "/app/data/processed/model_ready.csv.gz", "--reports", "/app/reports"]
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application files
+COPY api.py .
+COPY app.py .
+COPY models/ ./models/
+COPY reports/ ./reports/
+
+# Expose application ports
+EXPOSE 8000
+EXPOSE 8501
+
+# Default command: run the prediction API
+CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]
